@@ -12,7 +12,11 @@ export type Device = {
 export const research = raw as unknown as { updated: string; market: string; count: number; license: string; devices: Device[] };
 export const devices = research.devices;
 export const getDevice = (slug: string) => devices.find((d) => d.slug === slug);
-export const name = (d: Device) => `${d.brand} ${d.model}`;
+/** "Google Nest" + "Nest Doorbell" reads as "Google Nest Doorbell", not "Google Nest Nest Doorbell". */
+export const name = (d: Device) => {
+  const last = d.brand.trim().split(/\s+/).pop() ?? "";
+  return last && d.model.toLowerCase().startsWith(last.toLowerCase() + " ") ? `${d.brand} ${d.model.slice(last.length + 1)}` : `${d.brand} ${d.model}`;
+};
 export const categoryLabel = { doorbell: "Doorbell", camera: "Camera", wearable: "Smart ring" } as const;
 
 export type Status = "yes" | "partial" | "no" | "unknown";

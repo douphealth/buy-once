@@ -17,6 +17,11 @@ export const otherDevices = (d: Device, n = 5): Device[] => {
   const list = devices.filter((x) => x.category === d.category), i = list.findIndex((x) => x.slug === d.slug);
   return Array.from({ length: Math.min(n, list.length - 1) }, (_, k) => list[(i + k + 1) % list.length] as Device);
 };
+/** Devices from the other categories, offset by position, so small categories such as cameras are linked from many pages. */
+export const otherCategoryDevices = (d: Device, n = 4): Device[] => {
+  const list = devices.filter((x) => x.category !== d.category), i = devices.findIndex((x) => x.slug === d.slug);
+  return Array.from({ length: Math.min(n, list.length) }, (_, k) => list[(i + k) % list.length] as Device);
+};
 /** "Google Nest" + "Nest Doorbell" reads as "Google Nest Doorbell", not "Google Nest Nest Doorbell". */
 export const name = (d: Device) => {
   const last = d.brand.trim().split(/\s+/).pop() ?? "";

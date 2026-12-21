@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { getDevice, name, categoryLabel, usd, otherDevices, deviceFacts, extrasNote, planDescription, planPrice, estimateCost } from "@/lib/research";
+import { getDevice, name, categoryLabel, usd, otherCategoryDevices, otherDevices, deviceFacts, extrasNote, planDescription, planPrice, estimateCost } from "@/lib/research";
 import { StatusPill } from "@/components/site";
 import { Evidence } from "@/components/evidence";
 import { Button } from "@/components/ui/button";
@@ -80,6 +80,8 @@ function DevicePage() {
           </div>
           <p className="eyebrow mt-8">More {categoryLabel[d.category].toLowerCase()} reviews</p>
           <ul className="mt-4 space-y-2">{peers.map((p) => <li key={p.slug}><Link to="/devices/$slug" params={{ slug: p.slug }} className="text-primary underline-offset-4 hover:underline">{name(p)}: what works without a subscription</Link></li>)}</ul>
+          <p className="eyebrow mt-8">Other devices we checked</p>
+          <ul className="mt-4 space-y-2">{otherCategoryDevices(d).map((p) => <li key={p.slug}><Link to="/devices/$slug" params={{ slug: p.slug }} className="text-primary underline-offset-4 hover:underline">{name(p)}</Link></li>)}</ul>
         </section>
       )}
     </article>

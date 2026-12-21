@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { getDevice, name, categoryLabel, usd, devices, deviceFacts, extrasNote, planDescription, planPrice, estimateCost } from "@/lib/research";
+import { getDevice, name, categoryLabel, usd, otherDevices, deviceFacts, extrasNote, planDescription, planPrice, estimateCost } from "@/lib/research";
 import { StatusPill } from "@/components/site";
 import { Evidence } from "@/components/evidence";
 import { Button } from "@/components/ui/button";
@@ -24,7 +24,7 @@ export const Route = createFileRoute("/devices/$slug")({
 
 function DevicePage() {
   const d = Route.useLoaderData();
-  const peers = devices.filter((x) => x.category === d.category && x.slug !== d.slug).slice(0, 3);
+  const peers = otherDevices(d);
   return (
     <article className="mx-auto max-w-5xl px-5 pt-12">
       <Link to="/devices" search={{ q: "", cat: "all", free: false, offline: false, budget: undefined, sort: "name", view: "grid" }} className="eyebrow text-muted-foreground hover:text-primary">← Directory</Link>
@@ -76,8 +76,10 @@ function DevicePage() {
         <section className="mt-16 border-t border-foreground pt-8">
           <p className="eyebrow">Compare with</p>
           <div className="mt-4 flex flex-wrap gap-3">
-            {peers.map((p) => <Link key={p.slug} to="/compare" search={{ a: d.slug, b: p.slug }} className="border border-foreground px-4 py-2 hover:bg-foreground hover:text-background">vs {name(p)}</Link>)}
+            {peers.slice(0, 3).map((p) => <Link key={p.slug} to="/compare" search={{ a: d.slug, b: p.slug }} className="border border-foreground px-4 py-2 hover:bg-foreground hover:text-background">vs {name(p)}</Link>)}
           </div>
+          <p className="eyebrow mt-8">More {categoryLabel[d.category].toLowerCase()} reviews</p>
+          <ul className="mt-4 space-y-2">{peers.map((p) => <li key={p.slug}><Link to="/devices/$slug" params={{ slug: p.slug }} className="text-primary underline-offset-4 hover:underline">{name(p)}: what works without a subscription</Link></li>)}</ul>
         </section>
       )}
     </article>

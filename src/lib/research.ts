@@ -12,6 +12,11 @@ export type Device = {
 export const research = raw as unknown as { updated: string; market: string; count: number; license: string; devices: Device[] };
 export const devices = research.devices;
 export const getDevice = (slug: string) => devices.find((d) => d.slug === slug);
+/** The next n devices in the same category, wrapping round, so every device page is linked from n others. */
+export const otherDevices = (d: Device, n = 5): Device[] => {
+  const list = devices.filter((x) => x.category === d.category), i = list.findIndex((x) => x.slug === d.slug);
+  return Array.from({ length: Math.min(n, list.length - 1) }, (_, k) => list[(i + k + 1) % list.length] as Device);
+};
 /** "Google Nest" + "Nest Doorbell" reads as "Google Nest Doorbell", not "Google Nest Nest Doorbell". */
 export const name = (d: Device) => {
   const last = d.brand.trim().split(/\s+/).pop() ?? "";

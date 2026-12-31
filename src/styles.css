@@ -141,6 +141,15 @@
   .home-image-label .eyebrow { font-size: 8px; }
 }
 
+/* Fingers need bigger targets than a mouse pointer. */
+@media (pointer: coarse) {
+  main button:not([role="switch"]),
+  main a.inline-flex,
+  main select,
+  header nav a { min-height: 44px; }
+  header nav a { display: inline-flex; align-items: center; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

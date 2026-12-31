@@ -1,28 +1,48 @@
-# buy-once
+# BuyOnce
 
-i want you to create a github repo end to end in my https://github.com/douphealth account about this cloudflare pages zip file!!!
+[buyonce.site](https://buyonce.site) shows what a smart doorbell, security camera or smart ring still does after you stop paying for its subscription, and what the subscription adds up to. It covers 21 devices for the United States, in US dollars, from the makers' own documentation. No device was physically tested.
 
-Try to make it 100 times more efficient, higher quality, more credible, reliable, extremely efficient, ultra smart and ultra intelligent and above all ultra GORGEOUS WITH HIGHLY DYNAMIC INTERACTIVE ELEMENTS!!!!
+## Pages
 
-tHIS REPO MUST BE FULLY OPTIMIZED, SOTA, COMPLETE PROVIDING HIGHLY HELPFUL AMAZING QUALITY INFORMATION!!!!!!!
+| Path | What it does |
+| --- | --- |
+| `/devices`, `/devices/<slug>` | Directory with filters, and one page per device |
+| `/doorbells-without-subscription` | Doorbells grouped by what they save without a plan |
+| `/subscription-costs` | Plan prices per month, per year and over three and five years |
+| `/calculator` | Cost over 1 to 10 years and per year of use; the result can be shared as a link |
+| `/compare` | Two devices of the same category side by side |
+| `/quiz` | Doorbell finder with four hard filters |
+| `/methodology`, `/privacy` | How the records are made, how data is handled |
 
-This project was built with [Lovable](https://lovable.dev).
+`/sitemap.xml` and `/llms.txt` are built from the same records.
 
-## Build with Lovable
+## Data
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/a10a3d90-6b6e-49c9-91bd-9f5b2b3680bc).
+`src/data/research.json` is the only source of facts. The app reads it through `src/lib/research.ts`.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+- `devices`: one record per device with the maker's source links and a `reviewed` date.
+- `plans`: subscription prices with source page and `checked`, the day the price was read there. `checked: null` means it was not read again. A device points to its plan with `plan_id`; the monthly and yearly price in the device record must be the same as in the plan.
+- Unknown stays unknown. Do not write 0 for a price nobody looked up.
+
+After a change, copy the file to `public/data/buyonce-research.json` and update the two CSV files next to it. The tests fail if the JSON copies differ.
+
+Plan prices change without notice. Read them again every few months.
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+npm install
 npm run dev
+npm test          # vitest
+npm run build     # Cloudflare Pages build in .output
 ```
+
+Built with TanStack Start, React and Tailwind CSS. The site needs no keys or environment variables. The project is connected to Lovable; read `AGENTS.md` before changing it.
+
+## Partner links
+
+Device and comparison pages carry labelled Amazon search links. The tag is in `src/monetize.config.ts`; an empty tag removes the links.
+
+## Licence of the data
+
+The dataset summarises public documentation. The source texts remain the property of their publishers. Please credit BuyOnce.

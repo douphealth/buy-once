@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHead } from "@/components/site";
-import { research, freshness } from "@/lib/research";
+import { research, freshness, plans } from "@/lib/research";
 
 export const Route = createFileRoute("/methodology")({
   head: () => ({
@@ -10,7 +10,7 @@ export const Route = createFileRoute("/methodology")({
       { property: "og:title", content: "BuyOnce methodology" },
       { property: "og:description", content: "Source-linked, dated, and honest about what's unknown." },
       { property: "og:type", content: "article" },
-      { name: "twitter:card", content: "summary" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Method,
@@ -18,11 +18,11 @@ export const Route = createFileRoute("/methodology")({
 
 const rules = [
   ["Source scope", "Records include manufacturer support and product links. Some guidance is generic or from other regions. Individual claims are not yet mapped to supporting excerpts; links are not proof of a fresh verification."],
-  ["Dated records, not new checks", `Imported record dates range from ${freshness.oldest} to ${freshness.newest}. Separate claim and plan-price verification dates were not supplied. We have not rechecked all sources today.`],
+  ["Dated records", `Record dates range from ${freshness.oldest} to ${freshness.newest}. ${plans.filter((p) => p.checked).length} of ${plans.length} subscription prices were read again on the maker's own page on ${research.updated}; the rest carry the date of their record.`],
   ["Unknown stays unknown", "If the supplied documentation summary doesn't establish a claim, it is labelled 'Not verified'. Missing or unresearched prices are not treated as free."],
   ["Prices are assumptions", "Device prices are editable illustrative figures or dated official snapshots, never live quotes."],
   ["No physical testing", "We read documentation. We don't claim lab tests, measurements or long-term reliability data."],
-  ["No affiliate money", "No commissions, no sponsored rankings, no tracking scripts."],
+  ["Partner links, labelled", "Device and comparison pages carry Amazon search links marked as shopping links. As an Amazon Associate we earn from qualifying purchases. No brand pays for a place or a verdict, and the site runs no tracking scripts."],
 ];
 
 function Method() {
@@ -44,11 +44,12 @@ function Method() {
         <dl className="mt-5 grid gap-5 text-sm md:grid-cols-2">
           <div><dt className="font-medium">without_plan / limitations</dt><dd className="mt-1 text-muted-foreground">Imported editorial summary and caveats, not verbatim manufacturer excerpts.</dd></div>
           <div><dt className="font-medium">source_urls / reviewed</dt><dd className="mt-1 text-muted-foreground">Device-level source links and supplied record date; not per-claim verification.</dd></div>
+          <div><dt className="font-medium">plan_id and the plans list</dt><dd className="mt-1 text-muted-foreground">Name, cover, price, source page and the day the price was read. An empty date means the price comes from the older record.</dd></div>
           <div><dt className="font-medium">plan_monthly_usd / plan_annual_usd</dt><dd className="mt-1 text-muted-foreground">Legacy zeros can mean an unresearched optional plan. The site treats them as unverified, not a $0 quote.</dd></div>
           <div><dt className="font-medium">device_price_assumption_usd</dt><dd className="mt-1 text-muted-foreground">Dated or illustrative hardware price. Null means unknown. Required hardware costs are not complete.</dd></div>
         </dl>
         <h2 className="font-display mt-10 text-3xl">Editorial status</h2>
-        <p className="mt-3 max-w-3xl text-sm text-muted-foreground">This revision corrects display terminology, wearable attributes, camera recording sentinels and incomplete cost estimates. The downloaded source records remain unchanged. A named editorial owner, public corrections intake, licensed product photography and claim-by-claim source checks have not yet been provided; this is not a certified launch-ready research collection.</p>
+        <p className="mt-3 max-w-3xl text-sm text-muted-foreground">On {research.updated} we opened every maker link in the records. Three product links were dead and now point to a working page. We read the plan prices again and corrected the records for Nest, Blink, Wyze and Oura. The help pages of Wyze, Reolink and UniFi did not let us in, so those claims keep their older date. There is no named editor, no product photography and no claim-by-claim excerpt yet.</p>
       </section>
     </>
   );

@@ -1,6 +1,6 @@
 {
   "description": "BuyOnce independent research summary sourced from public manufacturer documentation. No physical testing claimed.",
-  "updated": "2026-11-01",
+  "updated": "2026-12-31",
   "market": "United States",
   "count": 21,
   "license": "This dataset summarizes public documentation; source content remains copyrighted by respective publishers. Attribution to BuyOnce requested.",
@@ -23,10 +23,11 @@
       "source_urls": [
         "https://ring.com/support/articles/03vq7/Ring-Video-Doorbell-and-Security-Frequently-Asked-Questions?hasLangChanged=true",
         "https://ring.com/plans",
-        "https://ring.com/eu/en/products/battery-doorbell"
+        "https://ring.com/products/battery-doorbell"
       ],
       "reviewed": "2026-10-31",
-      "limitations": "Paid video history is cloud-based. Real-time notifications and live view remain available without the subscription; live view requires internet."
+      "limitations": "Paid video history is cloud-based. Real-time notifications and live view remain available without the subscription; live view requires internet. Ring's shop now sells the second generation as Battery Video Doorbell 2K; this record describes the first model.",
+      "plan_id": "ring-solo"
     },
     {
       "id": "ring-plus",
@@ -44,12 +45,13 @@
       "device_price_assumption_usd": 149,
       "price_source_status": "illustrative (not live)",
       "source_urls": [
-        "https://ring.com/eu/en/products/battery-doorbell-plus",
+        "https://ring.com/products/battery-doorbell-plus",
         "https://ring.com/support/articles/03vq7/Ring-Video-Doorbell-and-Security-Frequently-Asked-Questions?hasLangChanged=true",
         "https://ring.com/plans"
       ],
       "reviewed": "2026-10-31",
-      "limitations": "Do not confuse the subscription being optional with stored recordings being available for free."
+      "limitations": "Do not confuse the subscription being optional with stored recordings being available for free. Ring's shop now sells the second generation as Battery Video Doorbell 2K Plus; this record describes the first model.",
+      "plan_id": "ring-solo"
     },
     {
       "id": "nest-battery",
@@ -58,7 +60,7 @@
       "model": "Nest Doorbell (battery)",
       "category": "doorbell",
       "market": "United States",
-      "without_plan": "A limited three-hour event preview window is included; longer stored history requires Google Home Premium.",
+      "without_plan": "Up to three hours of event video history are included; longer history requires Google Home Premium.",
       "without_plan_recording": "limited",
       "record_without_internet": "no",
       "vendor_independent": "not established",
@@ -71,8 +73,9 @@
         "https://store.google.com/us/product/google_home_premium?hl=en-US",
         "https://support.google.com/googlehome/answer/9239727?hl=en"
       ],
-      "reviewed": "2026-10-31",
-      "limitations": "The battery model does not support 24/7 history even with optional wiring and a paid plan."
+      "reviewed": "2026-12-31",
+      "limitations": "The battery model does not support 24/7 history even with optional wiring and a paid plan.",
+      "plan_id": "google-home-standard"
     },
     {
       "id": "nest-wired-2",
@@ -94,8 +97,9 @@
         "https://store.google.com/us/product/google_home_premium?hl=en-US",
         "https://support.google.com/googlehome/answer/9239727?hl=en"
       ],
-      "reviewed": "2026-10-31",
-      "limitations": "24/7 video history is an Advanced-tier feature; this calculator preselects Standard, which is not equivalent to 24/7."
+      "reviewed": "2026-12-31",
+      "limitations": "24/7 video history is an Advanced-tier feature; this calculator preselects Standard, which is not equivalent to 24/7.",
+      "plan_id": "google-home-standard"
     },
     {
       "id": "nest-wired-3",
@@ -117,8 +121,9 @@
         "https://store.google.com/us/product/google_home_premium?hl=en-US",
         "https://support.google.com/googlehome/answer/9239727?hl=en"
       ],
-      "reviewed": "2026-10-31",
-      "limitations": "Google Home Premium Advanced ($20/month published) is needed for 24/7 history; the selected Standard tier does not include it."
+      "reviewed": "2026-12-31",
+      "limitations": "Google Home Premium Advanced ($20/month published) is needed for 24/7 history; the selected Standard tier does not include it.",
+      "plan_id": "google-home-standard"
     },
     {
       "id": "blink-gen2",
@@ -127,19 +132,22 @@
       "model": "Video Doorbell (2nd gen)",
       "category": "doorbell",
       "market": "United States",
-      "without_plan": "Local clips are possible without a plan when paired with a compatible Sync Module and USB/microSD storage.",
+      "without_plan": "Clips can be saved without a plan when the doorbell is paired with a Sync Module 2 (USB drive) or a Sync Module XR (microSD card).",
       "without_plan_recording": "conditional",
       "record_without_internet": "unknown",
       "vendor_independent": "not established",
-      "plan_monthly_usd": 0,
-      "plan_annual_usd": 0,
+      "plan_monthly_usd": 3.99,
+      "plan_annual_usd": 39.99,
       "device_price_assumption_usd": 70,
       "price_source_status": "illustrative (not live)",
       "source_urls": [
-        "https://support.blinkforhome.com/en_US/faq-video-doorbell-gen-2"
+        "https://support.blinkforhome.com/en_US/video-doorbell-gen-2-faq/faq-video-doorbell-gen-2",
+        "https://support.blinkforhome.com/faq-sync-module-core",
+        "https://blinkforhome.com/plans"
       ],
-      "reviewed": "2026-10-31",
-      "limitations": "The doorbell cannot store clips by itself. The illustrated $50 extras assumption is NOT a current Sync Module quote."
+      "reviewed": "2026-12-31",
+      "limitations": "The doorbell needs a Sync Module to work at all and cannot store clips by itself. The Sync Module Core has no local storage, so check which module is in the box.",
+      "plan_id": "blink-basic"
     },
     {
       "id": "wyze-pro",
@@ -152,11 +160,13 @@
       "without_plan_recording": "no",
       "record_without_internet": "no",
       "vendor_independent": "not established",
-      "plan_monthly_usd": 0,
-      "plan_annual_usd": 0,
-      "device_price_assumption_usd": 94,
-      "price_source_status": "illustrative (not live)",
+      "plan_monthly_usd": 2.99,
+      "plan_annual_usd": 29.99,
+      "device_price_assumption_usd": 99.98,
+      "price_source_status": "Manufacturer list price on 2026-12-31, may change",
       "source_urls": [
+        "https://www.wyze.com/products/wyze-video-doorbell-pro",
+        "https://www.wyze.com/pages/service-plans",
         "https://support.wyze.com/hc/en-us/articles/19799283420699-Wyze-Doorbell-Comparison-Chart",
         "https://support.wyze.com/hc/en-us/articles/46547872366107-What-is-the-microSD-card-size-limit-for-my-Wyze-Cam",
         "https://support.wyze.com/hc/en-us/articles/360046278491-About-Cam-Plus",
@@ -164,7 +174,8 @@
         "https://support.wyze.com/hc/en-us/articles/4408557044507-Can-I-use-Wyze-Video-Doorbell-Pro-if-I-don-t-have-a-doorbell"
       ],
       "reviewed": "2026-10-31",
-      "limitations": "Cloud subscription pricing intentionally starts at $0 until you enter the plan you would actually purchase."
+      "limitations": "Saved video needs Cam Plus, which is priced per camera. Wyze's shop points to its newer Battery Video Doorbell, which does take a microSD card.",
+      "plan_id": "wyze-cam-plus"
     },
     {
       "id": "wyze-v2",
@@ -177,18 +188,21 @@
       "without_plan_recording": "yes",
       "record_without_internet": "yes",
       "vendor_independent": "not established",
-      "plan_monthly_usd": 0,
-      "plan_annual_usd": 0,
-      "device_price_assumption_usd": 40,
-      "price_source_status": "illustrative (not live)",
+      "plan_monthly_usd": 2.99,
+      "plan_annual_usd": 29.99,
+      "device_price_assumption_usd": 59.98,
+      "price_source_status": "Manufacturer list price on 2026-12-31, may change",
       "source_urls": [
+        "https://www.wyze.com/products/wyze-video-doorbell-v2",
+        "https://www.wyze.com/pages/service-plans",
         "https://support.wyze.com/hc/en-us/articles/19767071591963-About-Wyze-Video-Doorbell-v2",
         "https://support.wyze.com/hc/en-us/articles/19834190722843-Will-Wyze-Video-Doorbell-v2-s-microSD-card-record-even-when-offline",
         "https://support.wyze.com/hc/en-us/articles/360046278491-About-Cam-Plus",
         "https://support.wyze.com/hc/en-us/articles/46547872366107-What-is-the-microSD-card-size-limit-for-my-Wyze-Cam"
       ],
       "reviewed": "2026-10-31",
-      "limitations": "Initial recording settings require internet. Cloud AI person detection is a separate paid benefit; local recording is not cloud-independent setup."
+      "limitations": "Initial recording settings require internet. Cloud AI person detection is a separate paid benefit; local recording is not cloud-independent setup.",
+      "plan_id": "wyze-cam-plus"
     },
     {
       "id": "reolink-wifi",
@@ -210,7 +224,8 @@
         "https://support.reolink.com/c/video-doorbell-wifi/"
       ],
       "reviewed": "2026-10-31",
-      "limitations": "Reolink says phone push alerts and live view are unavailable without internet for this doorbell; local SD recording continues."
+      "limitations": "Reolink says phone push alerts and live view are unavailable without internet for this doorbell; local SD recording continues.",
+      "plan_id": null
     },
     {
       "id": "reolink-poe",
@@ -232,7 +247,8 @@
         "https://support.reolink.com/c/video-doorbell-poe/"
       ],
       "reviewed": "2026-10-31",
-      "limitations": "PoE/power and compatible network hardware are required. Local functionality is documented; future independent setup is not guaranteed."
+      "limitations": "PoE/power and compatible network hardware are required. Local functionality is documented; future independent setup is not guaranteed.",
+      "plan_id": null
     },
     {
       "id": "eufy-e340",
@@ -253,7 +269,8 @@
         "https://www.eufy.com/gr-en/video-doorbell-e340"
       ],
       "reviewed": "2026-10-31",
-      "limitations": "Physical local storage does not establish that app use, new-device setup or all features work if vendor servers disappear."
+      "limitations": "Physical local storage does not establish that app use, new-device setup or all features work if vendor servers disappear.",
+      "plan_id": null
     },
     {
       "id": "eufy-c31",
@@ -276,7 +293,8 @@
         "https://www.eufy.com/eu-en/products/t8223311?fliter_category=wifi-doorbell-camera"
       ],
       "reviewed": "2026-10-31",
-      "limitations": "24/7 mode applies to wired installation of the C31, not battery operation or the C30."
+      "limitations": "24/7 mode applies to wired installation of the C31, not battery operation or the C30.",
+      "plan_id": null
     },
     {
       "id": "aqara-g4",
@@ -298,7 +316,8 @@
         "https://www.aqara.com/en/product/smart-video-doorbell-g4/specs/"
       ],
       "reviewed": "2026-10-31",
-      "limitations": "Aqara also offers free cloud snippets, which are not offline or company-death-proof. 24/7 recording needs wired power."
+      "limitations": "Aqara also offers free cloud snippets, which are not offline or company-death-proof. 24/7 recording needs wired power.",
+      "plan_id": null
     },
     {
       "id": "tapo-d225",
@@ -320,7 +339,8 @@
         "https://www.tp-link.com/us/support/faq/2617/"
       ],
       "reviewed": "2026-10-31",
-      "limitations": "Tapo Care is optional. Recording without internet for this exact model was not verified, so offline capture is unresolved."
+      "limitations": "Tapo Care is optional. Recording without internet for this exact model was not verified, so offline capture is unresolved.",
+      "plan_id": null
     },
     {
       "id": "unifi-g4-pro",
@@ -342,7 +362,8 @@
         "https://help.ui.com/hc/en-us/articles/31234972188951-How-UniFi-Protect-Protects-Your-Data"
       ],
       "reviewed": "2026-10-31",
-      "limitations": "$230 in extras is an editable illustration, not a verified price. Remote access can rely on Ubiquiti identity services."
+      "limitations": "$230 in extras is an editable illustration, not a verified price. Remote access can rely on Ubiquiti identity services.",
+      "plan_id": null
     },
     {
       "id": "oura-ring-4",
@@ -363,8 +384,9 @@
         "https://support.ouraring.com/hc/en-us/articles/4409086524819-Oura-Membership",
         "https://ouraring.com/store"
       ],
-      "reviewed": "2026-11-01",
-      "limitations": "Membership is billed to an account. An included first month is for eligible new members, not each additional ring."
+      "reviewed": "2026-12-31",
+      "limitations": "Membership is billed to an account. An included first month is for eligible new members, not each additional ring.",
+      "plan_id": "oura-membership"
     },
     {
       "id": "oura-ring-5",
@@ -386,8 +408,9 @@
         "https://support.ouraring.com/hc/en-us/articles/50997181300243-Discover-Oura-Ring-5",
         "https://ouraring.com/store"
       ],
-      "reviewed": "2026-11-01",
-      "limitations": "Membership rules are sourced from Oura's current general policy; individual launch promotions or bundles may change total costs."
+      "reviewed": "2026-12-31",
+      "limitations": "Membership rules are sourced from Oura's current general policy; individual launch promotions or bundles may change total costs.",
+      "plan_id": "oura-membership"
     },
     {
       "id": "ringconn-gen-2",
@@ -409,7 +432,8 @@
         "https://ringconn.com/blogs/guides/ringconn-cost-guide"
       ],
       "reviewed": "2026-11-01",
-      "limitations": "No membership fee does not guarantee all future premium services or perpetual app support."
+      "limitations": "No membership fee does not guarantee all future premium services or perpetual app support.",
+      "plan_id": null
     },
     {
       "id": "ringconn-gen-2-air",
@@ -431,7 +455,8 @@
         "https://ringconn.com/blogs/guides/ringconn-cost-guide"
       ],
       "reviewed": "2026-11-01",
-      "limitations": "Gen 2 Air is not feature-equivalent to Gen 2; do not compare them as identical health devices."
+      "limitations": "Gen 2 Air is not feature-equivalent to Gen 2; do not compare them as identical health devices.",
+      "plan_id": null
     },
     {
       "id": "reolink-rlc-810a",
@@ -454,7 +479,8 @@
         "https://support.reolink.com/articles/360007170094-Can-Reolink-WiFi-Cameras-Work-Without-WiFi-or-Internet-Connection/"
       ],
       "reviewed": "2026-11-01",
-      "limitations": "Reolink product pages and support FAQs disagree on maximum supported microSD capacity across variants/revisions; verify your exact hardware revision."
+      "limitations": "Reolink product pages and support FAQs disagree on maximum supported microSD capacity across variants/revisions; verify your exact hardware revision.",
+      "plan_id": null
     },
     {
       "id": "eufy-indoor-e220",
@@ -472,10 +498,117 @@
       "device_price_assumption_usd": 54.99,
       "price_source_status": "Manufacturer listing observed on 2026-11-01, not a live quote",
       "source_urls": [
-        "https://www.eufy.com/products/t8410121"
+        "https://www.eufy.com/hr-en/products/t8410"
       ],
       "reviewed": "2026-11-01",
-      "limitations": "Manufacturer currently advertises local microSD, optional cloud, and NAS via RTSP. Do not infer internet-loss functionality without a model-specific test."
+      "limitations": "Manufacturer currently advertises local microSD, optional cloud, and NAS via RTSP. Do not infer internet-loss functionality without a model-specific test.",
+      "plan_id": null
+    }
+  ],
+  "plans": [
+    {
+      "id": "ring-solo",
+      "maker": "Ring",
+      "name": "Ring Solo",
+      "covers": "one device",
+      "monthly_usd": 4.99,
+      "annual_usd": 49.99,
+      "gives": "Saved event videos",
+      "without": "Live view and alerts stay. No video is saved.",
+      "checked": null,
+      "note": "Formerly Ring Home Basic. US price from the October 2026 record. Ring shows visitors in Europe euro prices, so it could not be read again.",
+      "source_url": "https://ring.com/plans"
+    },
+    {
+      "id": "google-home-standard",
+      "maker": "Google",
+      "name": "Google Home Premium Standard",
+      "covers": "one home",
+      "monthly_usd": 10,
+      "annual_usd": 100,
+      "gives": "30 days of event video",
+      "without": "Three hours of event video, or six hours of ten-second previews on the wired 3rd gen doorbell.",
+      "checked": "2026-12-31",
+      "note": null,
+      "source_url": "https://store.google.com/us/product/google_home_premium?hl=en-US"
+    },
+    {
+      "id": "google-home-advanced",
+      "maker": "Google",
+      "name": "Google Home Premium Advanced",
+      "covers": "one home",
+      "monthly_usd": 20,
+      "annual_usd": 200,
+      "gives": "60 days of event video and 10 days of 24/7 video on wired doorbells",
+      "without": "See Standard.",
+      "checked": "2026-12-31",
+      "note": null,
+      "source_url": "https://store.google.com/us/product/google_home_premium?hl=en-US"
+    },
+    {
+      "id": "blink-basic",
+      "maker": "Blink",
+      "name": "Blink Basic",
+      "covers": "one device",
+      "monthly_usd": 3.99,
+      "annual_usd": 39.99,
+      "gives": "Cloud storage of clips for up to 180 days",
+      "without": "Clips can be saved on your own USB drive or microSD card through a Sync Module 2 or Sync Module XR.",
+      "checked": "2026-12-31",
+      "note": "Plus tax.",
+      "source_url": "https://blinkforhome.com/plans"
+    },
+    {
+      "id": "blink-plus",
+      "maker": "Blink",
+      "name": "Blink Plus",
+      "covers": "all Blink devices on one account",
+      "monthly_usd": 11.99,
+      "annual_usd": 119.99,
+      "gives": "Cloud storage of clips for up to 180 days",
+      "without": "See Basic.",
+      "checked": "2026-12-31",
+      "note": "Plus tax.",
+      "source_url": "https://blinkforhome.com/plans"
+    },
+    {
+      "id": "wyze-cam-plus",
+      "maker": "Wyze",
+      "name": "Wyze Cam Plus",
+      "covers": "one camera or doorbell",
+      "monthly_usd": 2.99,
+      "annual_usd": 29.99,
+      "gives": "14 days of cloud video and smart detection",
+      "without": "Depends on the model: Video Doorbell v2 records to a microSD card, Video Doorbell Pro has no card slot.",
+      "checked": "2026-12-31",
+      "note": null,
+      "source_url": "https://www.wyze.com/pages/service-plans"
+    },
+    {
+      "id": "wyze-cam-unlimited",
+      "maker": "Wyze",
+      "name": "Wyze Cam Unlimited",
+      "covers": "all Wyze cameras you own",
+      "monthly_usd": 9.99,
+      "annual_usd": 99.99,
+      "gives": "The Cam Plus features for every camera, plus recognition of known people",
+      "without": "See Cam Plus.",
+      "checked": "2026-12-31",
+      "note": null,
+      "source_url": "https://www.wyze.com/pages/service-plans"
+    },
+    {
+      "id": "oura-membership",
+      "maker": "Oura",
+      "name": "Oura Membership",
+      "covers": "one member",
+      "monthly_usd": 5.99,
+      "annual_usd": 69.99,
+      "gives": "Detailed analysis, trends and guidance",
+      "without": "Three daily scores, battery and settings stay. Your data can still be exported as CSV.",
+      "checked": "2026-12-31",
+      "note": "Plus tax. The first month is free for new members.",
+      "source_url": "https://support.ouraring.com/hc/en-us/articles/4409086524819-Oura-Membership"
     }
   ]
 }

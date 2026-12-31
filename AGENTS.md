@@ -30,6 +30,8 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Research data lives in `src/data/research.json` (also served from `public/data/`); pages read it through `src/lib/research.ts` so status mapping and cost math stay in one tested place.
+- Subscription prices live in the `plans` list of `research.json` with a source page and the day they were read (`checked`, null = not read again); devices point to them with `plan_id`. Keep the copies in `public/data/` identical.
+- Never write that the site has no affiliate links or commissions while `src/monetize.config.ts` holds an Amazon tag.
 - Derive category facts, legacy-price uncertainty and directory filters in the research helper; imported summaries must never be presented as source excerpts or claim-level verification.
 - Directory state belongs in validated URL search parameters; compare selections are restricted to one category so shared links reproduce buying decisions.
 - Pre-optimize shared Radix dialog/slot dependencies alongside the template's React dependencies to avoid late optimizer generations mixing React instances in an open preview.

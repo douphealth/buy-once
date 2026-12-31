@@ -12,11 +12,13 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CalculatorRouteImport } from './routes/calculator'
 import { Route as CompareRouteImport } from './routes/compare'
+import { Route as DoorbellsWithoutSubscriptionRouteImport } from './routes/doorbells-without-subscription'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as MethodologyRouteImport } from './routes/methodology'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as QuizRouteImport } from './routes/quiz'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SubscriptionCostsRouteImport } from './routes/subscription-costs'
 import { Route as DevicesIndexRouteImport } from './routes/devices.index'
 import { Route as DevicesSlugRouteImport } from './routes/devices.$slug'
 
@@ -35,6 +37,12 @@ const CompareRoute = CompareRouteImport.update({
   path: '/compare',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DoorbellsWithoutSubscriptionRoute =
+  DoorbellsWithoutSubscriptionRouteImport.update({
+    id: '/doorbells-without-subscription',
+    path: '/doorbells-without-subscription',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
   id: '/llms.txt',
   path: '/llms.txt',
@@ -60,6 +68,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SubscriptionCostsRoute = SubscriptionCostsRouteImport.update({
+  id: '/subscription-costs',
+  path: '/subscription-costs',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DevicesIndexRoute = DevicesIndexRouteImport.update({
   id: '/devices/',
   path: '/devices/',
@@ -75,11 +88,13 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/calculator': typeof CalculatorRoute
   '/compare': typeof CompareRoute
+  '/doorbells-without-subscription': typeof DoorbellsWithoutSubscriptionRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
   '/quiz': typeof QuizRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/subscription-costs': typeof SubscriptionCostsRoute
   '/devices/$slug': typeof DevicesSlugRoute
   '/devices/': typeof DevicesIndexRoute
 }
@@ -87,11 +102,13 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/calculator': typeof CalculatorRoute
   '/compare': typeof CompareRoute
+  '/doorbells-without-subscription': typeof DoorbellsWithoutSubscriptionRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
   '/quiz': typeof QuizRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/subscription-costs': typeof SubscriptionCostsRoute
   '/devices/$slug': typeof DevicesSlugRoute
   '/devices': typeof DevicesIndexRoute
 }
@@ -100,11 +117,13 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/calculator': typeof CalculatorRoute
   '/compare': typeof CompareRoute
+  '/doorbells-without-subscription': typeof DoorbellsWithoutSubscriptionRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
   '/quiz': typeof QuizRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/subscription-costs': typeof SubscriptionCostsRoute
   '/devices/$slug': typeof DevicesSlugRoute
   '/devices/': typeof DevicesIndexRoute
 }
@@ -114,11 +133,13 @@ export interface FileRouteTypes {
     | '/'
     | '/calculator'
     | '/compare'
+    | '/doorbells-without-subscription'
     | '/llms.txt'
     | '/methodology'
     | '/privacy'
     | '/quiz'
     | '/sitemap.xml'
+    | '/subscription-costs'
     | '/devices/$slug'
     | '/devices/'
   fileRoutesByTo: FileRoutesByTo
@@ -126,11 +147,13 @@ export interface FileRouteTypes {
     | '/'
     | '/calculator'
     | '/compare'
+    | '/doorbells-without-subscription'
     | '/llms.txt'
     | '/methodology'
     | '/privacy'
     | '/quiz'
     | '/sitemap.xml'
+    | '/subscription-costs'
     | '/devices/$slug'
     | '/devices'
   id:
@@ -138,11 +161,13 @@ export interface FileRouteTypes {
     | '/'
     | '/calculator'
     | '/compare'
+    | '/doorbells-without-subscription'
     | '/llms.txt'
     | '/methodology'
     | '/privacy'
     | '/quiz'
     | '/sitemap.xml'
+    | '/subscription-costs'
     | '/devices/$slug'
     | '/devices/'
   fileRoutesById: FileRoutesById
@@ -151,11 +176,13 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CalculatorRoute: typeof CalculatorRoute
   CompareRoute: typeof CompareRoute
+  DoorbellsWithoutSubscriptionRoute: typeof DoorbellsWithoutSubscriptionRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
   MethodologyRoute: typeof MethodologyRoute
   PrivacyRoute: typeof PrivacyRoute
   QuizRoute: typeof QuizRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  SubscriptionCostsRoute: typeof SubscriptionCostsRoute
   DevicesSlugRoute: typeof DevicesSlugRoute
   DevicesIndexRoute: typeof DevicesIndexRoute
 }
@@ -181,6 +208,13 @@ declare module '@tanstack/react-router' {
       path: '/compare'
       fullPath: '/compare'
       preLoaderRoute: typeof CompareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/doorbells-without-subscription': {
+      id: '/doorbells-without-subscription'
+      path: '/doorbells-without-subscription'
+      fullPath: '/doorbells-without-subscription'
+      preLoaderRoute: typeof DoorbellsWithoutSubscriptionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/llms.txt': {
@@ -218,6 +252,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/subscription-costs': {
+      id: '/subscription-costs'
+      path: '/subscription-costs'
+      fullPath: '/subscription-costs'
+      preLoaderRoute: typeof SubscriptionCostsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/devices/': {
       id: '/devices/'
       path: '/devices'
@@ -239,11 +280,13 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CalculatorRoute: CalculatorRoute,
   CompareRoute: CompareRoute,
+  DoorbellsWithoutSubscriptionRoute: DoorbellsWithoutSubscriptionRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
   MethodologyRoute: MethodologyRoute,
   PrivacyRoute: PrivacyRoute,
   QuizRoute: QuizRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  SubscriptionCostsRoute: SubscriptionCostsRoute,
   DevicesSlugRoute: DevicesSlugRoute,
   DevicesIndexRoute: DevicesIndexRoute,
 }

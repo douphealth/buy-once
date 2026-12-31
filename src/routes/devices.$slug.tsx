@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { getDevice, name, categoryLabel, usd, otherCategoryDevices, otherDevices, deviceFacts, extrasNote, planDescription, planPrice, estimateCost } from "@/lib/research";
+import { getDevice, name, categoryLabel, usd, price, planOf, subscriptionLine, shorten, otherCategoryDevices, otherDevices, deviceFacts, extrasNote, planDescription, planPrice, estimateCost } from "@/lib/research";
 import { StatusPill } from "@/components/site";
 import { Evidence } from "@/components/evidence";
 import { Button } from "@/components/ui/button";
@@ -11,12 +11,12 @@ export const Route = createFileRoute("/devices/$slug")({
   loader: ({ params }) => { const d = getDevice(params.slug); if (!d) throw notFound(); return d; },
   head: ({ loaderData: d }) => d ? ({
     meta: [
-      { title: `${name(d)} without a subscription — BuyOnce` },
-      { name: "description", content: d.without_plan.slice(0, 155) },
+      { title: `${name(d)} without a subscription${name(d).length > 30 ? "" : " — BuyOnce"}` },
+      { name: "description", content: shorten(d.without_plan) },
       { property: "og:title", content: `${name(d)}: what works without a plan` },
-      { property: "og:description", content: d.without_plan.slice(0, 155) },
+      { property: "og:description", content: shorten(d.without_plan) },
       { property: "og:type", content: "article" },
-      { name: "twitter:card", content: "summary" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }) : { meta: [{ title: "Unavailable — BuyOnce" }, { name: "robots", content: "noindex" }] },
   component: DevicePage,
@@ -24,15 +24,15 @@ export const Route = createFileRoute("/devices/$slug")({
 
 function DevicePage() {
   const d = Route.useLoaderData();
-  const peers = otherDevices(d);
+  const peers = otherDevices(d), plan = planOf(d);
   return (
     <article className="mx-auto max-w-5xl px-5 pt-12">
       <Link to="/devices" search={{ q: "", cat: "all", free: false, offline: false, budget: undefined, sort: "name", view: "grid" }} className="eyebrow text-muted-foreground hover:text-primary">← Directory</Link>
-      <p className="eyebrow mt-8 text-primary">{categoryLabel[d.category]} · {d.market} · imported record dated {d.reviewed}</p>
+      <p className="eyebrow mt-8 text-primary">{categoryLabel[d.category]} · {d.market} · record dated {d.reviewed}</p>
       <h1 className="font-display animate-rise mt-3 text-6xl leading-[0.95] md:text-8xl">{name(d)}</h1>
       <blockquote className="animate-rise mt-8 border-l-4 border-primary pl-5 text-xl">{d.without_plan}</blockquote>
 
-      <p className="mt-4 text-sm text-muted-foreground">Documentation summary only. Claim-level verification, supporting excerpts and a named reviewer were not supplied.</p>
+      <p className="mt-4 text-sm text-muted-foreground">A summary of the maker's documentation, not a test. Check the linked sources before you buy.</p>
       <div className="mt-10 grid gap-px border border-foreground bg-foreground sm:grid-cols-3">
         {deviceFacts(d).map((fact) => (
           <div key={fact.key} className="bg-card p-5">
@@ -48,16 +48,19 @@ function DevicePage() {
         <div>
           <h2 className="font-display text-3xl">Money</h2>
           <dl className="mt-4 divide-y divide-border font-mono text-sm">
-            <Row k="Device (dated / illustrative)" v={d.device_price_assumption_usd != null ? usd(d.device_price_assumption_usd) : "Price unverified"} />
-            <Row k="Paid / optional plan monthly" v={d.plan_monthly_usd ? `$${d.plan_monthly_usd}` : "Price unverified"} />
-            <Row k="Paid / optional plan annual" v={planPrice(d) !== null ? `$${planPrice(d)}` : "Price unverified"} />
+            <Row k="Device (dated / illustrative)" v={d.device_price_assumption_usd != null ? price(d.device_price_assumption_usd) : "Price unverified"} />
+            {plan && <Row k="Plan" v={`${plan.name}, ${plan.covers}`} />}
+            <Row k="Plan per month" v={d.plan_monthly_usd ? price(d.plan_monthly_usd) : "Not researched"} />
+            <Row k="Plan per year" v={planPrice(d) !== null ? price(Number(planPrice(d))) : "Not researched"} />
+            <Row k="Subscription over 3 years" v={subscriptionLine(d)} />
             <Row k="3-year estimated total" v={estimateCost(d) === null ? "Incomplete" : usd(Number(estimateCost(d)))} />
-            <Row k="Price status" v={d.price_source_status} />
+            <Row k="Device price status" v={d.price_source_status} />
           </dl>
+          {plan && <p className="mt-3 text-xs text-muted-foreground">{plan.checked ? `Plan price read on ${plan.checked} on ` : "Plan price from the record; current price on "}<a href={plan.source_url} target="_blank" rel="noreferrer" className="text-primary underline underline-offset-4">{new URL(plan.source_url).hostname}</a>. {plan.note}</p>}
           <p className="mt-4 text-sm">{planDescription(d)}</p>
           <p className="mt-3 text-sm text-muted-foreground">Required extras: {extrasNote(d)}</p>
           <p className="mt-3 text-xs text-muted-foreground">US prices, not live quotes. Three-year estimates include annual membership where applicable, exclude trial, taxes and shipping, and remain incomplete when required costs are unresolved.</p>
-          <Button asChild className="mt-5"><Link to="/calculator" search={{ d: d.slug }}>Enter your own cost assumptions →</Link></Button>
+          <Button asChild className="mt-5"><Link to="/calculator" search={{ d: d.slug }}>Calculate with your own prices →</Link></Button>
         </div>
         <div>
           <h2 className="font-display text-3xl">Limitations</h2>

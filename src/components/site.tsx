@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { type Status, statusLabel, freshness } from "@/lib/research";
 import { cn } from "@/lib/utils";
-import logoMark from "@/assets/logo-mark.png";
+import logoMark from "@/assets/logo-mark-96.webp";
 
 const nav = [
   { to: "/devices", label: "Directory" },
@@ -16,7 +16,7 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b border-foreground bg-background/90 backdrop-blur">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-3">
         <Link to="/" className="flex items-center gap-2.5">
-          <img src={logoMark} alt="BuyOnce logo" width={256} height={256} className="h-9 w-9 shadow-hard" />
+          <img src={logoMark} alt="" width={96} height={96} className="h-9 w-9 shadow-hard" />
           <span className="flex items-baseline gap-2">
             <span className="font-display text-3xl leading-none">BuyOnce</span>
             <span className="eyebrow hidden text-muted-foreground sm:inline">Ownership Desk · Ed.04</span>
@@ -24,7 +24,7 @@ export function Header() {
         </Link>
         <nav aria-label="Main navigation" className="flex max-w-full gap-1 overflow-x-auto text-sm">
           {nav.map((n) => (
-            <Link key={n.to} to={n.to} search={{ q: "", cat: "all", free: false, offline: false, budget: undefined, sort: "name", view: "grid" }} className="shrink-0 whitespace-nowrap px-3 py-1.5 transition-colors hover:bg-foreground hover:text-background" activeProps={{ className: "bg-foreground text-background" }}>
+            <Link key={n.to} to={n.to} search={{ q: "", cat: "all", free: false, offline: false, budget: undefined, sort: "name", view: "grid" }} className="shrink-0 whitespace-nowrap px-2 py-1.5 sm:px-3 transition-colors hover:bg-foreground hover:text-background" activeProps={{ className: "bg-foreground text-background" }}>
               {n.label}
             </Link>
           ))}
@@ -39,14 +39,16 @@ export function Footer() {
     <footer className="mt-24 border-t border-foreground bg-ink text-ink-foreground">
       <div className="mx-auto grid max-w-7xl gap-8 px-5 py-12 md:grid-cols-3">
         <div>
-          <img src={logoMark} alt="BuyOnce logo" width={256} height={256} loading="lazy" className="h-12 w-12" />
+          <img src={logoMark} alt="" width={96} height={96} loading="lazy" className="h-12 w-12" />
           <p className="font-display mt-3 text-4xl">BuyOnce</p>
           <p className="mt-2 max-w-xs text-sm opacity-70">Independent reading of manufacturer documentation. No device was physically tested. Terms change — always check the linked source.</p>
         </div>
         <div className="eyebrow space-y-2 opacity-80">
-          <p>US research edition</p><p>Record dates: {freshness.oldest} – {freshness.newest}</p><p>Claim-level verification pending</p><p>No affiliate links · No tracking</p>
+          <p>US research edition</p><p>Record dates: {freshness.oldest} – {freshness.newest}</p><p>Partner links are labelled</p><p>No tracking cookies</p>
         </div>
         <div className="flex flex-col gap-2 text-sm">
+          <Link to="/doorbells-without-subscription" className="underline-offset-4 hover:underline">Doorbells without a subscription</Link>
+          <Link to="/subscription-costs" className="underline-offset-4 hover:underline">What the subscriptions cost</Link>
           <a className="underline-offset-4 hover:underline" href="/data/buyonce-research.json" download>Download JSON dataset</a>
           <a className="underline-offset-4 hover:underline" href="/data/buyonce-research.csv" download>Download CSV dataset</a>
           <Link to="/methodology" className="underline-offset-4 hover:underline">How we research</Link>

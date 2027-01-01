@@ -11,6 +11,11 @@ const nav = [
   { to: "/methodology", label: "Method" },
 ] as const;
 
+const navLink = {
+  className: "shrink-0 whitespace-nowrap px-2 py-1.5 sm:px-3 transition-colors hover:bg-foreground hover:text-background",
+  activeProps: { className: "bg-foreground text-background" },
+};
+
 export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-foreground bg-background/90 backdrop-blur">
@@ -23,10 +28,11 @@ export function Header() {
           </span>
         </Link>
         <nav aria-label="Main navigation" className="flex max-w-full gap-1 overflow-x-auto text-sm">
-          {nav.map((n) => (
-            <Link key={n.to} to={n.to} search={{ q: "", cat: "all", free: false, offline: false, budget: undefined, sort: "name", view: "grid" }} className="shrink-0 whitespace-nowrap px-2 py-1.5 sm:px-3 transition-colors hover:bg-foreground hover:text-background" activeProps={{ className: "bg-foreground text-background" }}>
-              {n.label}
-            </Link>
+          {nav.map((n) => n.to === "/devices" ? (
+            <Link key={n.to} to={n.to} search={{ q: "", cat: "all", free: false, offline: false, budget: undefined, sort: "name", view: "grid" }} {...navLink}>{n.label}</Link>
+          ) : (
+            // Only the directory has these filters; elsewhere they made a second address of the same page.
+            <Link key={n.to} to={n.to} {...navLink}>{n.label}</Link>
           ))}
         </nav>
       </div>
